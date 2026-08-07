@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Groundwork — Consultoría de marca para proyectos de vida rural</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,500&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#4e2410;
+    --paper:#d2deee;
+    --paper-deep:#bfcee3;
+    --moss:#3c5262;
+    --clay:#8a5a34;
+    --stone:#a9b8cc;
+    --line: rgba(23,20,15,0.14);
+    --maxw: 1180px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Golos Text", sans-serif;
+    font-weight:400;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3, .display{
+    font-family:"Fraunces", serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.05;
+  }
+  .italic{ font-style:italic; font-weight:500; }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 40px; }
+  @media(max-width:640px){ .wrap{ padding:0 22px; } }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(241,237,224,0.86);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:18px 40px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  @media(max-width:640px){ .nav-inner{ padding:16px 22px; } }
+  .brand img{ height:26px; display:block; }
+  @media(max-width:640px){ .brand img{ height:22px; } }
+  .nav-links{ display:flex; gap:34px; font-size:14.5px; font-weight:500; }
+  .nav-links a{ opacity:0.8; transition:opacity .2s; }
+  .nav-links a:hover{ opacity:1; }
+  @media(max-width:640px){ .nav-links{ display:none; } }
+  .nav-cta{
+    font-size:13.5px; font-weight:600; padding:9px 18px;
+    border:1px solid var(--ink); border-radius:100px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    padding:168px 0 110px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-inner{ position:relative; z-index:1; max-width:760px; }
+  .eyebrow{
+    font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+    font-weight:600; color:var(--moss); margin-bottom:22px;
+  }
+  h1.hero-title{
+    font-size:clamp(40px, 6vw, 68px);
+    margin-bottom:26px;
+  }
+  h1.hero-title .line2{ display:block; }
+  .hero p.lede{
+    font-size:19px; max-width:560px; color:rgba(23,20,15,0.78);
+    margin-bottom:38px;
+  }
+  .hero-ctas{ display:flex; gap:16px; flex-wrap:wrap; }
+  .btn-primary{
+    background:var(--ink); color:var(--paper);
+    padding:14px 26px; border-radius:100px; font-size:14.5px; font-weight:600;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .2s ease, background .2s ease;
+  }
+  .btn-primary:hover{ background:var(--moss); transform:translateY(-1px); }
+  .btn-secondary{
+    padding:14px 22px; border-radius:100px; font-size:14.5px; font-weight:600;
+    border:1px solid var(--ink); display:inline-flex; align-items:center;
+  }
+
+  /* who it's for strip */
+  .for-strip{
+    border-bottom:1px solid var(--line);
+    background:var(--paper-deep);
+    padding:26px 0;
+  }
+  .for-inner{ display:flex; flex-wrap:wrap; gap:14px 30px; align-items:center; font-size:14px; }
+  .for-inner .label{ font-weight:600; color:var(--moss); text-transform:uppercase; letter-spacing:0.1em; font-size:11.5px; }
+  .for-inner span.tag{
+    padding:6px 14px; border:1px solid var(--line); border-radius:100px; background:var(--paper);
+  }
+
+  /* ---------- SECTION shell ---------- */
+  section{ padding:96px 0; }
+  .section-head{ max-width:620px; margin-bottom:56px; }
+  .section-head .kicker{
+    font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;
+    color:var(--clay); margin-bottom:14px; display:block;
+  }
+  .section-head h2{ font-size:clamp(28px,3.4vw,40px); margin-bottom:16px; }
+  .section-head p{ color:rgba(23,20,15,0.7); font-size:16.5px; }
+
+  /* ---------- ABOUT ---------- */
+  .about{ border-bottom:1px solid var(--line); }
+  .about-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:start;
+  }
+  @media(max-width:800px){ .about-grid{ grid-template-columns:1fr; gap:36px; } }
+  .about-grid p{ font-size:17px; color:rgba(23,20,15,0.8); margin-bottom:16px; }
+  .about-grid p:last-child{ margin-bottom:0; }
+
+  /* ---------- SERVICES ---------- */
+  .services{ background:var(--paper-deep); border-bottom:1px solid var(--line); }
+  .service-cols{
+    display:grid; grid-template-columns:1fr 1fr 1fr; gap:0 48px;
+  }
+  @media(max-width:980px){ .service-cols{ grid-template-columns:1fr; gap:52px; } }
+  .col-title{
+    display:inline-block; border:1px solid var(--ink); border-radius:100px;
+    padding:9px 22px; font-family:"Fraunces", serif; font-style:italic; font-weight:500;
+    font-size:16px; text-transform:uppercase; letter-spacing:0.03em; margin-bottom:18px;
+  }
+  .col-intro{ font-size:14.5px; color:rgba(23,20,15,0.65); margin-bottom:22px; }
+  .service-list{ list-style:none; }
+  .service-list li{
+    padding:16px 0; border-top:1px solid var(--line); font-size:14.5px; line-height:1.5;
+  }
+  .service-list li:last-child{ border-bottom:1px solid var(--line); }
+  .service-list li b{ display:block; font-weight:600; color:var(--ink); margin-bottom:4px; font-size:15.5px; }
+  .service-list li span{ color:rgba(23,20,15,0.68); }
+
+  /* ---------- PORTFOLIO ---------- */
+  .portfolio-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:20px;
+  }
+  @media(max-width:800px){ .portfolio-grid{ grid-template-columns:1fr 1fr; } }
+  @media(max-width:520px){ .portfolio-grid{ grid-template-columns:1fr; } }
+  .port-card{
+    border-radius:4px; border:1px solid var(--line);
+    aspect-ratio:4/5; position:relative; overflow:hidden;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding:18px;
+  }
+  .port-card img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;
+  }
+  .port-card::after{
+    content:""; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(23,20,15,0) 45%, rgba(23,20,15,0.72) 100%);
+  }
+  .port-card .tag, .port-card h4{ position:relative; z-index:2; }
+  .port-card .tag{
+    font-size:11.5px; text-transform:uppercase; letter-spacing:0.1em; font-weight:600;
+    color:rgba(241,237,224,0.85); margin-bottom:6px;
+  }
+  .port-card h4{
+    font-family:"Fraunces", serif; font-weight:500; font-style:italic; color:#f1ede0; font-size:19px;
+  }
+
+  /* ---------- PROCESS (waypoints) ---------- */
+  .process{ border-bottom:1px solid var(--line); }
+  .waypoints{ position:relative; }
+  .waypoints::before{
+    content:""; position:absolute; left:15px; top:10px; bottom:10px; width:1px;
+    background-image:linear-gradient(var(--stone) 60%, transparent 0%);
+    background-size:1px 8px; background-repeat:repeat-y;
+  }
+  @media(max-width:640px){ .waypoints::before{ left:11px; } }
+  .waypoint{ position:relative; padding:0 0 44px 54px; }
+  @media(max-width:640px){ .waypoint{ padding-left:42px; } }
+  .waypoint:last-child{ padding-bottom:0; }
+  .waypoint::before{
+    content:""; position:absolute; left:0; top:2px; width:32px; height:32px;
+    border-radius:50%; background:var(--paper); border:1px solid var(--ink);
+  }
+  .waypoint::after{
+    content:""; position:absolute; left:12px; top:14px; width:8px; height:8px;
+    border-radius:50%; background:var(--clay);
+  }
+  @media(max-width:640px){
+    .waypoint::before{ width:24px; height:24px; }
+    .waypoint::after{ left:8px; top:8px; width:8px; height:8px; }
+  }
+  .waypoint h3{ font-size:20px; margin-bottom:8px; }
+  .waypoint p{ font-size:15px; color:rgba(23,20,15,0.68); max-width:520px; }
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    background:var(--ink); color:var(--paper); border-radius:0;
+  }
+  .contact-inner{ text-align:left; }
+  .contact h2{ color:var(--paper); font-size:clamp(30px,4.4vw,52px); max-width:680px; margin-bottom:22px; }
+  .contact p{ color:rgba(241,237,224,0.7); font-size:17px; max-width:520px; margin-bottom:36px; }
+  .contact .btn-primary{ background:var(--paper); color:var(--ink); }
+  .contact .btn-primary:hover{ background:var(--clay); color:var(--paper); }
+  .btn-instagram{
+    margin-top:22px; display:inline-flex; align-items:center; gap:10px;
+    padding:11px 20px; border-radius:100px; border:1px solid rgba(241,237,224,0.35);
+    font-size:14px; font-weight:500; color:var(--paper);
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .btn-instagram:hover{ border-color:var(--paper); background:rgba(241,237,224,0.08); }
+  .btn-instagram svg{ width:17px; height:17px; flex-shrink:0; }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink); color:rgba(241,237,224,0.55); padding:26px 0 40px;
+    font-size:13px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand"><img src="Logo_GroundWork.png" alt="GroundWork"></div>
+    <nav class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#portafolio">Portafolio</a>
+      <a href="#proceso">Cómo trabajamos</a>
+    </nav>
+    <a class="nav-cta" href="#contacto">Quiero que me contacten</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="eyebrow">Diseño, comunicación y organización para proyectos que viven de la naturaleza</div>
+    <h1 class="hero-title"><span class="italic">Proyectos con bases</span><span class="line2">sólidas.</span></h1>
+    <p class="lede">No vendemos storytelling como ejercicio estético. Vendemos lo que se construye cuando la base está firme: una marca que no se cae cuando cambia quién escribe el post, un equipo que no depende de una sola persona para funcionar, y una comunicación que convierte visitas en reservas directas.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="#contacto">Agendar una llamada →</a>
+      <a class="btn-secondary" href="#servicios">Ver servicios</a>
+    </div>
+  </div>
+</section>
+
+<div class="for-strip">
+  <div class="wrap for-inner">
+    <span class="label">Trabajamos con</span>
+    <span class="tag">Hoteles rurales</span>
+    <span class="tag">Fincas de ecoturismo en desarrollo</span>
+    <span class="tag">Almazaras</span>
+    <span class="tag">Proyectos agroturísticos</span>
+    <span class="tag">Bodegas y viñedos boutique</span>
+    <span class="tag">Queserías y productores artesanales</span>
+    <span class="tag">Eco-lodges y refugios de montaña</span>
+    <span class="tag">Retiros de bienestar y yoga</span>
+    <span class="tag">Cualquier proyecto que nazca del contacto con la naturaleza</span>
+  </div>
+</div>
+
+<section class="about" id="nosotros">
+  <div class="wrap about-grid">
+    <div>
+      <span class="section-head kicker" style="margin-bottom:14px;">Quiénes somos</span>
+      <h2 style="font-size:clamp(26px,3vw,36px); margin-bottom:0;">Diseño y estrategia con las botas puestas.</h2>
+    </div>
+    <div>
+      <p>Groundwork nace de años trabajando adentro de proyectos rurales reales: fincas que reciben huéspedes, equipos que gestionan reservas a mano, productos que se venden sin una etiqueta que cuente su historia.</p>
+      <p>Venimos de la hospitalidad de lujo y el turismo a medida, con experiencia en diseño de experiencia del huésped, comunicación digital, narrativa de marca y desarrollo de herramientas digitales para la organización interna de equipos.</p>
+      <p>Entendemos los tiempos de una cosecha, los recorridos de una finca a caballo y las fricciones de un equipo pequeño que hace de todo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicios">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Servicios</span>
+      <h2>Tres formas de sostener la marca.</h2>
+      <p>Podemos empezar por una auditoría puntual o acompañar el proyecto completo, de la identidad al sistema que lo sostiene todos los días.</p>
+    </div>
+
+    <div class="service-cols">
+      <div>
+        <span class="col-title">Dirección de marca</span>
+        <p class="col-intro">Es nuestro servicio insignia: el criterio activo que unifica cada decisión de comunicación, no un manual que se archiva. Define qué palabras usamos, cómo se usa cada color, qué se fotografía y cómo suena la marca en cada canal.</p>
+        <ul class="service-list">
+          <li><b>Auditoría digital</b><span>Análisis de web, redes y comunicación actual. Qué funciona, qué no y por qué.</span></li>
+          <li><b>Estrategia de contenido para redes</b><span>Pilares, tono de marca, modelos de publicación y banco de ideas inicial.</span></li>
+          <li><b>Gestión mensual de redes</b><span>Creación y publicación de contenido auténtico y consistente.</span></li>
+          <li><b>Copywriting y branding</b><span>Identidad visual y verbal: textos, paleta y tipografía, estilo fotográfico y piezas gráficas.</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <span class="col-title">Diseño editorial &amp; producto</span>
+        <p class="col-intro">Las piezas físicas y editoriales que el huésped toca, lee y se lleva.</p>
+        <ul class="service-list">
+          <li><b>Mapas ilustrados del proyecto</b><span>Investigación de senderos, fauna y puntos de interés, con ilustración a medida.</span></li>
+          <li><b>Etiquetas de aceite de oliva y packaging</b></li>
+          <li><b>Etiquetas de cosmética</b></li>
+          <li><b>Papelería interna y objetos de uso diario</b><span>Cartelería, agendas, elementos de mesa, uniformes y similares.</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <span class="col-title">Sistemas &amp; experiencia</span>
+        <p class="col-intro">Lo que sostiene la marca puertas adentro, para que no dependa de una sola persona.</p>
+        <ul class="service-list">
+          <li><b>Auditoría de operaciones</b><span>Procesos internos, flujos de trabajo y puntos de quiebre.</span></li>
+          <li><b>Auditoría de experiencia del cliente</b><span>Recorrido actual, fricciones e inconsistencias.</span></li>
+          <li><b>Diseño de experiencia del cliente</b><span>Mapeo del recorrido completo, de la reserva a la salida.</span></li>
+          <li><b>Sistemas de organización interna</b><span>Herramientas y procesos para el equipo. Incluye manuales.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portafolio">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Portafolio</span>
+      <h2>Algunos ejemplos.</h2>
+    </div>
+    <div class="portfolio-grid">
+      <div class="port-card"><img src="portfolio/portfolio-1-fotografia.jpg" alt="Dirección de fotografía y contenido"><div class="tag">Dirección de marca</div><h4>Dirección de fotografía y contenido</h4></div>
+      <div class="port-card"><img src="portfolio/portfolio-5-redes.jpg" alt="Sistemas de gestión de redes sociales"><div class="tag">Dirección de marca</div><h4>Sistemas de gestión de redes sociales</h4></div>
+      <div class="port-card"><img src="portfolio/portfolio-4-mapa.jpg" alt="Mapa ilustrado de proyecto"><div class="tag">Diseño editorial &amp; producto</div><h4>Mapa ilustrado de proyecto</h4></div>
+      <div class="port-card"><img src="portfolio/portfolio-2-etiquetas-aceite.jpg" alt="Etiquetas de aceite de oliva"><div class="tag">Diseño editorial &amp; producto</div><h4>Etiquetas de aceite de oliva</h4></div>
+      <div class="port-card"><img src="portfolio/portfolio-3-packaging.jpg" alt="Diseño de producto y packaging"><div class="tag">Diseño editorial &amp; producto</div><h4>Diseño de producto y packaging</h4></div>
+      <div class="port-card"><img src="portfolio/portfolio-6-organizacion.jpg" alt="Sistemas de organización de equipo"><div class="tag">Sistemas &amp; experiencia</div><h4>Sistemas de organización de equipo</h4></div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="proceso">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Cómo trabajamos</span>
+      <h2>Un recorrido, no una entrega.</h2>
+    </div>
+    <div class="waypoints">
+      <div class="waypoint">
+        <h3>Reconocimiento</h3>
+        <p>Visitamos el proyecto, hablamos con el equipo y miramos lo que ya existe. Salimos con un diagnóstico claro de dónde está parada la marca.</p>
+      </div>
+      <div class="waypoint">
+        <h3>Trazado</h3>
+        <p>Definimos el camino: qué se diseña, en qué orden y con qué objetivo. Sin propuestas genéricas, todo se decide en función del lugar.</p>
+      </div>
+      <div class="waypoint">
+        <h3>Construcción</h3>
+        <p>Diseñamos cada pieza con revisiones conjuntas, para que el equipo se sienta parte del resultado y no solo receptor de un entregable.</p>
+      </div>
+      <div class="waypoint">
+        <h3>Entrega y acompañamiento</h3>
+        <p>Dejamos manuales y sistemas simples de sostener en el tiempo, con una revisión posterior para ajustar lo que haga falta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap contact-inner">
+    <span class="kicker" style="color:var(--stone);">Empecemos</span>
+    <h2>Cuéntanos sobre tu proyecto y vemos por dónde empezar.</h2>
+    <p style="color:var(--paper); font-weight:500; font-size:19px; margin-bottom:14px;">Si tienes un proyecto ecológico y quieres operar con más seguridad, escríbenos.</p>
+    <p>Una primera llamada de 20 minutos, sin costo, para entender el proyecto y ver si Groundwork es el equipo indicado.</p>
+    <a class="btn-primary" href="mailto:hola@somosground.work">Quiero que me contacten</a>
+    <a class="btn-instagram" href="https://instagram.com/somosground.work" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+      @somosground.work
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; width:100%;">
+    <img src="Logo_GroundWork.png" alt="GroundWork" style="height:18px; filter:brightness(0) invert(1); opacity:0.55;">
+    <span>Proyectos con bases sólidas.</span>
+    <span>España</span>
+  </div>
+</footer>
+
+</body>
+</html>
